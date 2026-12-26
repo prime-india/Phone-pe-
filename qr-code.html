@@ -1,0 +1,714 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Scan any QR</title>
+
+<style>
+*{
+ box-sizing:border-box;
+ -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+ margin:0;
+ width:100%;
+ height:100%;
+ overflow:hidden;
+ font-family:Arial,Helvetica,sans-serif;
+ background:#38332f;
+ color:white;
+}
+
+#camera{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:none;
+ z-index:1;
+}
+
+.background{
+ position:absolute;
+ inset:0;
+ background:linear-gradient(140deg,#655e56,#302c29);
+ z-index:0;
+}
+
+.shade{
+ position:absolute;
+ inset:0;
+ background:rgba(0,0,0,.24);
+ z-index:2;
+ pointer-events:none;
+}
+
+/* HEADER */
+
+.header{
+ position:absolute;
+ top:5.1%;
+ left:0;
+ right:0;
+ height:55px;
+ display:flex;
+ align-items:center;
+ padding:0 6.5%;
+ gap:13px;
+ z-index:5;
+}
+
+.back{
+ width:32px;
+ height:40px;
+ border:0;
+ background:none;
+ color:white;
+ font-size:29px;
+ padding:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.header-text{
+ flex:1;
+ min-width:0;
+}
+
+.header-text h1{
+ font-size:19px;
+ line-height:24px;
+ margin:0;
+ font-weight:700;
+}
+
+.header-text p{
+ font-size:12px;
+ line-height:17px;
+ margin:0;
+ color:#f1eeee;
+ white-space:nowrap;
+}
+
+.help{
+ width:34px;
+ height:34px;
+ border:2px solid white;
+ border-radius:50%;
+ background:transparent;
+ color:white;
+ font-size:21px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:0;
+}
+
+/* SCAN BOX */
+
+.scan-box{
+ position:absolute;
+ top:22.7%;
+ left:50%;
+ transform:translateX(-50%);
+ width:78.5vw;
+ max-width:570px;
+ aspect-ratio:1/1;
+ border-radius:30px;
+ background:rgba(255,255,255,.24);
+ z-index:4;
+ overflow:hidden;
+ pointer-events:none;
+}
+
+.corner{
+ position:absolute;
+ width:17.5%;
+ height:17.5%;
+ border-color:#8700ff;
+ border-style:solid;
+ border-width:0;
+}
+
+.tl{
+ top:5.2%;
+ left:5.2%;
+ border-top-width:6px;
+ border-left-width:6px;
+ border-top-left-radius:25px;
+}
+
+.tr{
+ top:5.2%;
+ right:5.2%;
+ border-top-width:6px;
+ border-right-width:6px;
+ border-top-right-radius:25px;
+}
+
+.bl{
+ bottom:5.2%;
+ left:5.2%;
+ border-bottom-width:6px;
+ border-left-width:6px;
+ border-bottom-left-radius:25px;
+}
+
+.br{
+ bottom:5.2%;
+ right:5.2%;
+ border-bottom-width:6px;
+ border-right-width:6px;
+ border-bottom-right-radius:25px;
+}
+
+/* ACTION BUTTONS */
+
+.actions{
+ position:absolute;
+ top:67.3%;
+ left:0;
+ right:0;
+ display:flex;
+ justify-content:center;
+ align-items:flex-start;
+ gap:48px;
+ z-index:5;
+}
+
+.action{
+ width:90px;
+ padding:0;
+ border:0;
+ background:transparent;
+ color:white;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:10px;
+}
+
+.action-circle{
+ width:70px;
+ height:70px;
+ border-radius:50%;
+ background:rgba(255,255,255,.20);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.action-circle svg{
+ width:32px;
+ height:32px;
+ fill:none;
+ stroke:white;
+ stroke-width:2.2;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+
+.action-name{
+ font-size:14px;
+ font-weight:400;
+ white-space:nowrap;
+}
+
+.action:active .action-circle{
+ background:rgba(255,255,255,.32);
+}
+
+#torchButton.active .action-circle{
+ background:rgba(135,0,255,.65);
+}
+
+/* BOTTOM LOGO */
+
+.brand{
+ position:absolute;
+ bottom:5.2%;
+ left:0;
+ right:0;
+ text-align:center;
+ z-index:4;
+ color:rgba(255,255,255,.67);
+ font-size:20px;
+ font-weight:900;
+ font-style:italic;
+ letter-spacing:1px;
+ text-shadow:0 1px 3px #333;
+}
+
+.brand .separator{
+ margin:0 8px;
+ font-size:17px;
+}
+
+.brand small{
+ display:block;
+ font-size:6px;
+ letter-spacing:1px;
+ margin-top:-2px;
+}
+
+#gallery{
+ display:none;
+}
+
+/* SHORT SCREEN */
+
+@media(max-height:650px){
+ .header{top:3%}
+ .scan-box{
+  top:17%;
+  width:min(68vw,350px);
+  border-radius:23px;
+ }
+ .actions{
+  top:calc(17% + min(68vw,350px) + 5%);
+  gap:30px;
+ }
+ .action-circle{
+  width:60px;
+  height:60px;
+ }
+ .action-circle svg{
+  width:28px;
+  height:28px;
+ }
+ .action-name{font-size:12px}
+ .brand{bottom:3%;font-size:18px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<video id="camera" autoplay muted playsinline></video>
+
+<div class="shade"></div>
+
+<header class="header">
+
+ <button class="back" onclick="goBack()">‹</button>
+
+ <div class="header-text">
+  <h1>Scan any QR</h1>
+  <p>PhonePe • Google Pay • BHIM • Paytm</p>
+ </div>
+
+ <button class="help" onclick="showHelp()">?</button>
+
+</header>
+
+<div class="scan-box">
+ <div class="corner tl"></div>
+ <div class="corner tr"></div>
+ <div class="corner bl"></div>
+ <div class="corner br"></div>
+</div>
+
+<div class="actions">
+
+ <button class="action" onclick="openGallery()">
+  <span class="action-circle">
+   <svg viewBox="0 0 48 48">
+    <rect x="5" y="6" width="38" height="36" rx="6"/>
+    <circle cx="17" cy="17" r="4"/>
+    <path d="M6 34l11-11 8 8 7-7 10 10"/>
+   </svg>
+  </span>
+  <span class="action-name">Upload QR</span>
+ </button>
+
+ <button class="action" id="torchButton" onclick="toggleTorch()">
+  <span class="action-circle">
+   <svg viewBox="0 0 48 48">
+    <path d="M14 5h20l-3 12H17L14 5z"/>
+    <path d="M17 17h14v8l-4 5v12h-6V30l-4-5v-8z"/>
+    <path d="M24 31v7"/>
+   </svg>
+  </span>
+  <span class="action-name" id="torchName">Torch</span>
+ </button>
+
+</div>
+
+<input type="file" id="gallery" accept="image/*">
+
+<div class="brand">
+ BHIM<span class="separator">│</span>UPI
+ <small>BHARAT INTERFACE FOR MONEY</small>
+</div>
+
+<canvas id="scanCanvas" hidden></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+
+<script>
+const video=document.getElementById("camera");
+const gallery=document.getElementById("gallery");
+const torchButton=document.getElementById("torchButton");
+const torchName=document.getElementById("torchName");
+const canvas=document.getElementById("scanCanvas");
+const ctx=canvas.getContext("2d",{willReadFrequently:true});
+
+let stream=null;
+let track=null;
+let torchOn=false;
+let running=false;
+let scanBusy=false;
+let scanTimer=null;
+let opening=false;
+let barcodeDetector=null;
+
+/* BACK */
+
+function goBack(){
+ if(stream){
+  stopCamera();
+ }
+ history.back();
+}
+
+/* HELP */
+
+function showHelp(){
+ alert("QR को स्कैन बॉक्स के सामने रखें।");
+}
+
+/* QR DETECTOR */
+
+if("BarcodeDetector" in window){
+ try{
+  barcodeDetector=new BarcodeDetector({
+   formats:["qr_code"]
+  });
+ }catch(e){
+  barcodeDetector=null;
+ }
+}
+
+/* CAMERA START */
+
+async function startCamera(){
+
+ try{
+
+  if(!navigator.mediaDevices ||
+     !navigator.mediaDevices.getUserMedia){
+   alert("कैमरा चलाने के लिए HTTPS वेबसाइट खोलें।");
+   return;
+  }
+
+  stream=await navigator.mediaDevices.getUserMedia({
+   audio:false,
+   video:{
+    facingMode:{ideal:"environment"},
+    width:{ideal:1280},
+    height:{ideal:1280}
+   }
+  });
+
+  video.srcObject=stream;
+  await video.play();
+
+  video.style.display="block";
+
+  track=stream.getVideoTracks()[0];
+  running=true;
+  opening=false;
+
+  scanCamera();
+
+ }catch(error){
+
+  console.log(error);
+
+  alert("कैमरा चालू नहीं हुआ। ब्राउज़र में Camera Permission Allow करें और HTTPS वेबसाइट खोलें।");
+
+ }
+
+}
+
+/* FAST CAMERA SCAN */
+
+async function scanCamera(){
+
+ if(!running || scanBusy || opening)return;
+
+ scanBusy=true;
+
+ try{
+
+  if(video.readyState>=2 &&
+     video.videoWidth>0){
+
+   let width=video.videoWidth;
+   let height=video.videoHeight;
+
+   const maxSize=720;
+   const scale=Math.min(1,maxSize/Math.max(width,height));
+
+   width=Math.round(width*scale);
+   height=Math.round(height*scale);
+
+   canvas.width=width;
+   canvas.height=height;
+
+   ctx.drawImage(video,0,0,width,height);
+
+   let result=null;
+
+   if(barcodeDetector){
+
+    try{
+     const found=await barcodeDetector.detect(canvas);
+
+     if(found.length){
+      result=found[0].rawValue;
+     }
+    }catch(e){}
+
+   }
+
+   if(!result && typeof jsQR==="function"){
+
+    const image=ctx.getImageData(0,0,width,height);
+
+    const code=jsQR(
+     image.data,
+     image.width,
+     image.height,
+     {inversionAttempts:"attemptBoth"}
+    );
+
+    if(code){
+     result=code.data;
+    }
+
+   }
+
+   if(result){
+    scanBusy=false;
+    openPayment(result);
+    return;
+   }
+
+  }
+
+ }catch(error){
+  console.log(error);
+ }
+
+ scanBusy=false;
+
+ if(running){
+  scanTimer=setTimeout(scanCamera,100);
+ }
+
+}
+
+/* OPEN PAYMENT PAGE */
+
+function openPayment(value){
+
+ if(opening)return;
+
+ opening=true;
+
+ stopCamera();
+
+ let name="QR Code User";
+ let upi="";
+
+ try{
+
+  if(value.toLowerCase().startsWith("upi://")){
+
+   const url=new URL(value);
+
+   name=url.searchParams.get("pn") || name;
+   upi=url.searchParams.get("pa") || "";
+
+  }
+
+ }catch(error){}
+
+ const nextPage=
+  "send-money.html?name="+encodeURIComponent(name)+
+  "&upi="+encodeURIComponent(upi);
+
+ location.href=nextPage;
+
+}
+
+/* TORCH */
+
+async function toggleTorch(){
+
+ if(!track){
+  alert("कैमरा अभी चालू नहीं है।");
+  return;
+ }
+
+ try{
+
+  const capabilities=track.getCapabilities();
+
+  if(!capabilities.torch){
+   alert("इस कैमरे में Torch सुविधा उपलब्ध नहीं है।");
+   return;
+  }
+
+  const nextState=!torchOn;
+
+  await track.applyConstraints({
+   advanced:[{torch:nextState}]
+  });
+
+  torchOn=nextState;
+
+  torchButton.classList.toggle("active",torchOn);
+  torchName.textContent=torchOn?"Torch ON":"Torch";
+
+ }catch(error){
+
+  alert("Torch चालू नहीं हो सका।");
+
+ }
+
+}
+
+/* GALLERY */
+
+function openGallery(){
+ gallery.click();
+}
+
+/* READ GALLERY QR */
+
+gallery.addEventListener("change",async function(){
+
+ const file=this.files[0];
+
+ if(!file)return;
+
+ try{
+
+  const bitmap=await createImageBitmap(file);
+
+  let width=bitmap.width;
+  let height=bitmap.height;
+
+  const maxSize=1400;
+  const scale=Math.min(1,maxSize/Math.max(width,height));
+
+  width=Math.round(width*scale);
+  height=Math.round(height*scale);
+
+  canvas.width=width;
+  canvas.height=height;
+
+  ctx.drawImage(bitmap,0,0,width,height);
+
+  let result=null;
+
+  if(barcodeDetector){
+
+   try{
+    const found=await barcodeDetector.detect(canvas);
+
+    if(found.length){
+     result=found[0].rawValue;
+    }
+   }catch(e){}
+
+  }
+
+  if(!result && typeof jsQR==="function"){
+
+   const image=ctx.getImageData(0,0,width,height);
+
+   const code=jsQR(
+    image.data,
+    image.width,
+    image.height,
+    {inversionAttempts:"attemptBoth"}
+   );
+
+   if(code){
+    result=code.data;
+   }
+
+  }
+
+  bitmap.close();
+
+  if(result){
+   openPayment(result);
+  }else{
+   alert("इस फोटो में QR Code नहीं मिला।");
+  }
+
+ }catch(error){
+
+  alert("यह फोटो पढ़ी नहीं जा सकी।");
+
+ }
+
+ this.value="";
+
+});
+
+/* STOP CAMERA */
+
+function stopCamera(){
+
+ running=false;
+
+ if(scanTimer){
+  clearTimeout(scanTimer);
+  scanTimer=null;
+ }
+
+ if(track && torchOn){
+  track.applyConstraints({
+   advanced:[{torch:false}]
+  }).catch(()=>{});
+ }
+
+ if(stream){
+  stream.getTracks().forEach(t=>t.stop());
+ }
+
+ stream=null;
+ track=null;
+ torchOn=false;
+
+ torchButton.classList.remove("active");
+ torchName.textContent="Torch";
+
+ video.srcObject=null;
+ video.style.display="none";
+
+}
+
+/* PAGE CLOSE */
+
+window.addEventListener("pagehide",stopCamera);
+
+/* AUTO START */
+
+startCamera();
+
+</script>
+</body>
+</html>
