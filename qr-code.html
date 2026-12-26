@@ -63,28 +63,59 @@ html,body{
 .tr{top:5.2%;right:5.2%;border-top-width:6px;border-right-width:6px;border-top-right-radius:25px}
 .bl{bottom:5.2%;left:5.2%;border-bottom-width:6px;border-left-width:6px;border-bottom-left-radius:25px}
 .br{bottom:5.2%;right:5.2%;border-bottom-width:6px;border-right-width:6px;border-bottom-right-radius:25px}
+
+/* GALLERY AND TORCH BUTTONS */
 .actions{
- position:absolute;top:67.3%;left:0;right:0;
- display:flex;justify-content:center;align-items:flex-start;
- gap:48px;z-index:5;
+ position:absolute;
+ top:70%;
+ left:0;
+ right:0;
+ display:flex;
+ justify-content:center;
+ align-items:flex-start;
+ gap:48px;
+ z-index:5;
 }
 .action{
- width:90px;padding:0;border:0;background:transparent;
- color:white;display:flex;flex-direction:column;
- align-items:center;gap:10px;
+ width:110px;
+ padding:0;
+ border:0;
+ background:transparent;
+ color:white;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:12px;
 }
 .action-circle{
- width:70px;height:70px;border-radius:50%;
+ width:82px;
+ height:82px;
+ border-radius:50%;
  background:rgba(255,255,255,.20);
- display:flex;align-items:center;justify-content:center;
+ display:flex;
+ align-items:center;
+ justify-content:center;
 }
 .action-circle svg{
- width:32px;height:32px;fill:none;stroke:white;
- stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;
+ width:39px;
+ height:39px;
+ fill:none;
+ stroke:white;
+ stroke-width:2.2;
+ stroke-linecap:round;
+ stroke-linejoin:round;
 }
-.action-name{font-size:14px;font-weight:400;white-space:nowrap}
-.action:active .action-circle{background:rgba(255,255,255,.32)}
-#torchButton.active .action-circle{background:rgba(135,0,255,.65)}
+.action-name{
+ font-size:17px;
+ font-weight:600;
+ white-space:nowrap;
+}
+.action:active .action-circle{
+ background:rgba(255,255,255,.32);
+}
+#torchButton.active .action-circle{
+ background:rgba(135,0,255,.65);
+}
 .brand{
  position:absolute;bottom:5.2%;left:0;right:0;
  text-align:center;z-index:4;color:rgba(255,255,255,.67);
@@ -94,14 +125,38 @@ html,body{
 .brand .separator{margin:0 8px;font-size:17px}
 .brand small{display:block;font-size:6px;letter-spacing:1px;margin-top:-2px}
 #gallery{display:none}
+
+/* SHORT SCREEN */
 @media(max-height:650px){
  .header{top:3%}
- .scan-box{top:17%;width:min(68vw,350px);border-radius:23px}
- .actions{top:calc(17% + min(68vw,350px) + 5%);gap:30px}
- .action-circle{width:60px;height:60px}
- .action-circle svg{width:28px;height:28px}
- .action-name{font-size:12px}
- .brand{bottom:3%;font-size:18px}
+ .scan-box{
+  top:17%;
+  width:min(68vw,350px);
+  border-radius:23px;
+ }
+ .actions{
+  top:70%;
+  gap:30px;
+ }
+ .action{
+  width:110px;
+  gap:10px;
+ }
+ .action-circle{
+  width:76px;
+  height:76px;
+ }
+ .action-circle svg{
+  width:36px;
+  height:36px;
+ }
+ .action-name{
+  font-size:16px;
+ }
+ .brand{
+  bottom:2%;
+  font-size:18px;
+ }
 }
 </style>
 </head>
