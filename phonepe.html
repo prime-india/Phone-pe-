@@ -3,156 +3,262 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PhonePe</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>PhonePe Demo</title>
 
 <style>
-*{box-sizing:border-box}
-body{
+*{
+ box-sizing:border-box;
+}
+
+html,body{
+ width:100%;
  margin:0;
+}
+
+body{
  background:#f5f4f8;
  font-family:Arial,sans-serif;
  color:#222;
- padding-bottom:75px;
+ padding-bottom:85px;
+ overflow-x:hidden;
+
+ /* TEXT COPY DISABLE */
+ -webkit-user-select:none !important;
+ user-select:none !important;
+ -webkit-touch-callout:none !important;
+ -webkit-tap-highlight-color:transparent;
 }
+
+body *{
+ -webkit-user-select:none !important;
+ user-select:none !important;
+ -webkit-touch-callout:none !important;
+ -webkit-user-drag:none;
+}
+
+img{
+ -webkit-user-drag:none;
+ user-select:none;
+ pointer-events:none;
+}
+
+/* HEADER */
+
 header{
- height:65px;
+ min-height:76px;
  background:white;
  display:flex;
  align-items:center;
- padding:0 13px;
- gap:10px;
+ padding:0 15px;
+ gap:12px;
  position:sticky;
  top:0;
  z-index:10;
  box-shadow:0 1px 5px #ddd;
 }
+
 .profile{
- width:38px;height:38px;border-radius:50%;
- background:#eee;overflow:hidden;flex-shrink:0;
+ width:46px;
+ height:46px;
+ border-radius:50%;
+ background:#eee;
+ overflow:hidden;
+ flex-shrink:0;
 }
-.profile img{width:100%;height:100%;object-fit:contain}
-.logo{font-size:22px;font-weight:bold;color:#5f259f}
-.header-right{margin-left:auto;display:flex;gap:18px}
-.header-right span{font-size:21px}
-main{padding:12px}
-.group{
- background:white;
- border-radius:13px;
- padding:14px 10px 10px;
- margin-bottom:12px;
+
+.profile img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
 }
-.group-title{
- font-size:16px;
+
+.logo{
+ font-size:26px;
  font-weight:bold;
- margin:0 0 16px 3px;
+ color:#5f259f;
 }
+
+.header-right{
+ margin-left:auto;
+ display:flex;
+ gap:19px;
+}
+
+.header-right span{
+ font-size:25px;
+}
+
+/* MAIN */
+
+main{
+ width:100%;
+ padding:15px;
+}
+
+/* GROUPS */
+
+.group{
+ width:100%;
+ background:white;
+ border-radius:15px;
+ padding:17px 12px 13px;
+ margin-bottom:15px;
+}
+
+.group-title{
+ font-size:19px;
+ font-weight:bold;
+ margin:0 0 20px 4px;
+}
+
 .buttons{
  display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:12px 4px;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:19px 5px;
 }
+
 .service{
  border:0;
  background:transparent;
  padding:0 2px;
  min-width:0;
+ width:100%;
  text-align:center;
  color:#333;
 }
+
 .service .ico{
- width:66px;
- height:43px;
- margin:0 auto 7px;
+ width:76px;
+ height:55px;
+ max-width:100%;
+ margin:0 auto 9px;
  border:0;
- border-radius:9px;
+ border-radius:10px;
  background:#f1eafa;
  display:flex;
  align-items:center;
  justify-content:center;
  overflow:hidden;
 }
+
 .service .ico img{
  width:100%;
  height:100%;
  object-fit:contain;
 }
-.service .emoji{font-size:25px}
-.service .name{
- font-size:11px;
- line-height:15px;
- min-height:30px;
- display:block;
+
+.service .emoji{
+ font-size:29px;
 }
+
+.service .name{
+ font-size:13px;
+ line-height:18px;
+ min-height:36px;
+ display:block;
+ overflow-wrap:anywhere;
+}
+
 .money .service .ico{
- width:52px;
- height:52px;
+ width:62px;
+ height:62px;
  border-radius:50%;
  background:#f0e8fa;
 }
-.money .service .emoji{font-size:24px}
+
+.money .service .emoji{
+ font-size:28px;
+}
+
+/* BANNERS */
+
 .banner-strip{
  display:flex;
- gap:9px;
+ gap:10px;
  overflow-x:auto;
- padding:12px 2px 4px;
+ padding:14px 2px 5px;
  scrollbar-width:none;
 }
-.banner-strip::-webkit-scrollbar{display:none}
+
+.banner-strip::-webkit-scrollbar{
+ display:none;
+}
+
 .banner{
- min-width:145px;
- height:57px;
+ min-width:165px;
+ height:68px;
  border:1px solid #e7e1ed;
- border-radius:8px;
+ border-radius:9px;
  display:flex;
  align-items:center;
  justify-content:center;
- padding:5px;
- font-size:12px;
+ padding:6px;
+ font-size:14px;
  background:white;
  flex-shrink:0;
  overflow:hidden;
 }
+
 .banner img{
- width:100%;height:100%;
+ width:100%;
+ height:100%;
  object-fit:contain;
 }
+
 .more{
  color:#5f259f;
  font-weight:bold;
  background:#f8f3ff;
 }
-.extra-banner{display:none}
-.section{
- background:white;
- border-radius:13px;
- margin-bottom:12px;
- padding:14px;
+
+.extra-banner{
+ display:none;
 }
-.section h3{font-size:16px;margin:0 0 12px}
+
+/* SECTIONS */
+
+.section{
+ width:100%;
+ background:white;
+ border-radius:15px;
+ margin-bottom:15px;
+ padding:17px;
+}
+
+.section h3{
+ font-size:19px;
+ margin:0 0 13px;
+}
+
 .section-image{
  width:100%;
- min-height:75px;
- border-radius:10px;
+ min-height:90px;
+ border-radius:11px;
  background:#f3eef9;
  display:flex;
  align-items:center;
  justify-content:center;
  overflow:hidden;
 }
+
 .section-image img{
  max-width:100%;
- max-height:180px;
+ max-height:200px;
  object-fit:contain;
 }
+
+/* QR SECTION */
+
 .qr-box{
  text-align:center;
- padding:20px 10px;
+ padding:25px 12px;
 }
+
 .qr-image{
  width:70px;
  height:70px;
- margin:12px auto;
+ margin:14px auto;
  background:#f3eef9;
  border-radius:12px;
  display:flex;
@@ -161,18 +267,31 @@ main{padding:12px}
  overflow:hidden;
  transition:width .15s,height .15s;
 }
+
 .qr-image img{
  width:100%;
  height:100%;
  object-fit:contain;
 }
-.qr-image span{font-size:35px}
-.qr-caption{font-size:12px;color:#666}
+
+.qr-image span{
+ font-size:35px;
+}
+
+.qr-caption{
+ font-size:14px;
+ color:#666;
+}
+
+/* BOTTOM NAVIGATION */
 
 .bottom-nav{
  position:fixed;
- bottom:0;left:0;right:0;
- height:65px;
+ bottom:0;
+ left:0;
+ right:0;
+ width:100%;
+ height:75px;
  background:white;
  box-shadow:0 -2px 8px #ddd;
  display:flex;
@@ -180,36 +299,141 @@ main{padding:12px}
  align-items:center;
  z-index:20;
 }
+
 .nav-item{
  flex:1;
  min-width:0;
  text-align:center;
- font-size:10px;
+ font-size:12px;
  color:#555;
  display:flex;
  flex-direction:column;
  align-items:center;
  justify-content:center;
- gap:3px;
+ gap:4px;
  border:0;
  background:transparent;
- padding:3px 1px;
+ padding:4px 1px;
 }
+
 .nav-item .nav-icon{
- font-size:21px;
+ font-size:24px;
  display:flex;
  align-items:center;
  justify-content:center;
- width:26px;
- height:24px;
+ width:30px;
+ height:28px;
  overflow:hidden;
 }
+
 .nav-item .nav-icon img{
  width:100%;
  height:100%;
  object-fit:contain;
 }
-.nav-item.active{color:#5f259f;font-weight:bold}
+
+.nav-item.active{
+ color:#5f259f;
+ font-weight:bold;
+}
+
+/* BUTTONS */
+
+button{
+ cursor:pointer;
+ font-family:Arial,sans-serif;
+ -webkit-user-select:none;
+ user-select:none;
+}
+
+/* SMALL MOBILE */
+
+@media(max-width:360px){
+
+ main{
+  padding:10px;
+ }
+
+ .group{
+  padding:14px 8px;
+ }
+
+ .group-title{
+  font-size:17px;
+ }
+
+ .service .ico{
+  width:65px;
+  height:49px;
+ }
+
+ .money .service .ico{
+  width:54px;
+  height:54px;
+ }
+
+ .service .name{
+  font-size:12px;
+  line-height:16px;
+ }
+
+ .banner{
+  min-width:145px;
+ }
+
+ .logo{
+  font-size:23px;
+ }
+
+}
+
+/* LARGE PHONE */
+
+@media(min-width:430px){
+
+ main{
+  padding:17px;
+ }
+
+ .group{
+  padding:19px 15px;
+ }
+
+ .service .ico{
+  width:82px;
+  height:60px;
+ }
+
+ .money .service .ico{
+  width:66px;
+  height:66px;
+ }
+
+ .service .name{
+  font-size:14px;
+  line-height:19px;
+ }
+
+}
+
+/* DESKTOP */
+
+@media(min-width:700px){
+
+ body{
+  max-width:600px;
+  margin:0 auto;
+  box-shadow:0 0 15px #ddd;
+  min-height:100vh;
+ }
+
+ .bottom-nav{
+  left:50%;
+  transform:translateX(-50%);
+  max-width:600px;
+ }
+
+}
 </style>
 </head>
 
@@ -219,7 +443,9 @@ main{padding:12px}
  <div class="profile">
   <img id="profilePhoto" alt="Profile">
  </div>
+
  <div class="logo">PhonePe</div>
+
  <div class="header-right">
   <span>▦</span>
   <span>?</span>
@@ -231,11 +457,14 @@ main{padding:12px}
 <nav class="bottom-nav" id="bottomNav"></nav>
 
 <script>
+
 const KEY="pa_phonepe_config_v2";
 const DB="pa_demo_images_v1";
 
 const defaults={
+
  profileImage:"",
+
  navigation:[
   ["Home","⌂"],
   ["Search","⌕"],
@@ -243,65 +472,117 @@ const defaults={
   ["Alert","♧"],
   ["History","◷"]
  ],
+
  groups:[
+
   {
    title:"Money Transfers",
    money:true,
    buttons:[
-    ["To Mobile","📱"],["To Bank & Self A/c","🏦"],
-    ["Wallet","👛"],["Check Balance","💳"]
+    ["To Mobile","📱"],
+    ["To Bank & Self A/c","🏦"],
+    ["Wallet","👛"],
+    ["Check Balance","💳"]
    ],
-   banners:["Money Transfer Offers","UPI Services","More Services"]
+   banners:[
+    "Money Transfer Offers",
+    "UPI Services",
+    "More Services"
+   ]
   },
+
   {
    title:"Recharge & Bills",
    buttons:[
-    ["Mobile Recharge","📱"],["Electricity","💡"],
-    ["DTH","📺"],["Credit Card Bill","💳"]
+    ["Mobile Recharge","📱"],
+    ["Electricity","💡"],
+    ["DTH","📺"],
+    ["Credit Card Bill","💳"]
    ],
-   banners:["Recharge Offers","Bill Payment Offers","Special Offers"]
+   banners:[
+    "Recharge Offers",
+    "Bill Payment Offers",
+    "Special Offers"
+   ]
   },
+
   {
    title:"Loans",
    buttons:[
-    ["Personal Loan","💰"],["Gold Loan","🪙"],
-    ["Loan Offers","📄"],["Credit Score","📊"]
+    ["Personal Loan","💰"],
+    ["Gold Loan","🪙"],
+    ["Loan Offers","📄"],
+    ["Credit Score","📊"]
    ],
-   banners:["Loan Offers","Check Your Options","More Offers"]
+   banners:[
+    "Loan Offers",
+    "Check Your Options",
+    "More Offers"
+   ]
   },
+
   {
    title:"Gold, Silver & Platinum",
    buttons:[
-    ["Gold","🪙"],["Silver","🥈"],
-    ["Platinum","💎"],["Explore","✨"]
+    ["Gold","🪙"],
+    ["Silver","🥈"],
+    ["Platinum","💎"],
+    ["Explore","✨"]
    ],
-   banners:["Gold Services","Explore More","Special Offers"]
+   banners:[
+    "Gold Services",
+    "Explore More",
+    "Special Offers"
+   ]
   },
+
   {
    title:"Insurance",
    buttons:[
-    ["Bike Insurance","🏍️"],["Car Insurance","🚗"],
-    ["Health Insurance","🏥"],["Life Insurance","🛡️"]
+    ["Bike Insurance","🏍️"],
+    ["Car Insurance","🚗"],
+    ["Health Insurance","🏥"],
+    ["Life Insurance","🛡️"]
    ],
-   banners:["Insurance Offers","Explore Plans","More"]
+   banners:[
+    "Insurance Offers",
+    "Explore Plans",
+    "More"
+   ]
   },
+
   {
    title:"Mutual Funds",
    buttons:[
-    ["Mutual Funds","📈"],["SIP","📊"],
-    ["Explore Funds","💹"],["Learn More","📚"]
+    ["Mutual Funds","📈"],
+    ["SIP","📊"],
+    ["Explore Funds","💹"],
+    ["Learn More","📚"]
    ],
-   banners:["Investment Information","Explore More","More"]
+   banners:[
+    "Investment Information",
+    "Explore More",
+    "More"
+   ]
   },
+
   {
    title:"Travel & Transit",
    buttons:[
-    ["Flight","✈️"],["Bus","🚌"],
-    ["Train","🚆"],["Metro","🚇"]
+    ["Flight","✈️"],
+    ["Bus","🚌"],
+    ["Train","🚆"],
+    ["Metro","🚇"]
    ],
-   banners:["Travel Offers","Explore Travel","More"]
+   banners:[
+    "Travel Offers",
+    "Explore Travel",
+    "More"
+   ]
   }
+
  ],
+
  sections:[
   ["New Credit Card","💳"],
   ["Offers & Rewards","🎁"],
@@ -309,42 +590,57 @@ const defaults={
   ["My QR Code","QR"],
   ["UPI Lite","⚡"]
  ]
+
 };
+
+/* LOAD CONFIG */
 
 let config=loadConfig();
 let activeNav=0;
 
 function loadConfig(){
+
  try{
+
   const saved=JSON.parse(localStorage.getItem(KEY));
 
   if(saved && Array.isArray(saved.groups)){
+
    return {
     ...defaults,
     ...saved,
+
     navigation:Array.isArray(saved.navigation)
-      ? saved.navigation
-      : JSON.parse(JSON.stringify(defaults.navigation)),
+     ? saved.navigation
+     : JSON.parse(JSON.stringify(defaults.navigation)),
+
     sections:Array.isArray(saved.sections)
-      ? saved.sections
-      : JSON.parse(JSON.stringify(defaults.sections))
+     ? saved.sections
+     : JSON.parse(JSON.stringify(defaults.sections))
    };
+
   }
+
  }catch(e){}
 
  return JSON.parse(JSON.stringify(defaults));
+
 }
 
-/* IMAGE SYSTEM: Direct URL + IndexedDB */
+/* IMAGE SYSTEM */
 
 function imageUrl(id){
+
  return new Promise(resolve=>{
+
   if(!id){
    resolve("");
    return;
   }
 
-  if(typeof id==="string" && /^https?:\/\//i.test(id)){
+  if(typeof id==="string" &&
+     /^https?:\/\//i.test(id)){
+
    resolve(id);
    return;
   }
@@ -354,6 +650,7 @@ function imageUrl(id){
   request.onerror=()=>resolve("");
 
   request.onsuccess=()=>{
+
    const db=request.result;
 
    if(!db.objectStoreNames.contains("images")){
@@ -363,10 +660,12 @@ function imageUrl(id){
    }
 
    try{
+
     const tx=db.transaction("images","readonly");
     const req=tx.objectStore("images").get(id);
 
     req.onsuccess=()=>{
+
      const value=req.result;
      let result="";
 
@@ -376,15 +675,13 @@ function imageUrl(id){
      else if(value && value.blob instanceof Blob){
       result=URL.createObjectURL(value.blob);
      }
-     else if(value && value.data instanceof Blob){
-      result=URL.createObjectURL(value.data);
-     }
-     else if(value && typeof value.data==="string"){
+     else if(value && value.data){
       result=value.data;
      }
 
      db.close();
      resolve(result);
+
     };
 
     req.onerror=()=>{
@@ -393,14 +690,20 @@ function imageUrl(id){
     };
 
    }catch(error){
+
     db.close();
     resolve("");
+
    }
+
   };
+
  });
+
 }
 
 async function setImage(element,id){
+
  if(!element)return;
 
  if(!id){
@@ -413,11 +716,13 @@ async function setImage(element,id){
  if(url){
   element.src=url;
  }
+
 }
 
 /* ADMIN DESIGN SETTINGS */
 
 function applyItemDesign(item,icon,name){
+
  if(!item)return;
 
  if(item.width>0){
@@ -431,7 +736,9 @@ function applyItemDesign(item,icon,name){
  if(item.radius!==undefined &&
     item.radius!==null &&
     item.radius!==""){
+
   icon.style.borderRadius=item.radius+"px";
+
  }
 
  if(item.skew){
@@ -449,12 +756,15 @@ function applyItemDesign(item,icon,name){
  if(item.textColor){
   name.style.color=item.textColor;
  }
+
 }
 
-/* BOTTOM NAVIGATION */
+/* NAVIGATION */
 
 async function renderNavigation(){
+
  const nav=document.getElementById("bottomNav");
+
  nav.innerHTML="";
 
  const items=Array.isArray(config.navigation)
@@ -462,7 +772,9 @@ async function renderNavigation(){
   : defaults.navigation;
 
  items.forEach((item,index)=>{
+
   const button=document.createElement("button");
+
   button.type="button";
   button.className="nav-item";
 
@@ -476,12 +788,17 @@ async function renderNavigation(){
   const image=item[2] || item.image || "";
 
   if(image){
+
    const img=document.createElement("img");
    img.alt=item[0] || "Navigation";
+
    icon.appendChild(img);
    setImage(img,image);
+
   }else{
+
    icon.textContent=item[1] || "";
+
   }
 
   const name=document.createElement("span");
@@ -491,128 +808,147 @@ async function renderNavigation(){
 
   button.append(icon,name);
 
-  /* QR CODE BUTTON LINK */
   button.onclick=()=>{
-   const navName=(item[0]||"").toLowerCase().trim();
-
-   if(navName==="qr code"){
-    location.href="qr-code.html";
-    return;
-   }
 
    activeNav=index;
 
    nav.querySelectorAll(".nav-item").forEach((el,i)=>{
     el.classList.toggle("active",i===index);
    });
+
+   if(index===2){
+    location.href="qr-code.html";
+   }
+
   };
 
   nav.appendChild(button);
+
  });
+
 }
 
 /* MAIN RENDER */
 
 async function render(){
+
  const app=document.getElementById("app");
+
  app.innerHTML="";
 
- // PROFILE IMAGE
  const profile=document.getElementById("profilePhoto");
+
  profile.removeAttribute("src");
 
  if(config.profileImage){
   await setImage(profile,config.profileImage);
  }
 
- // BOTTOM NAV
  await renderNavigation();
 
- // GROUPS
+ /* GROUPS */
+
  for(let gi=0;gi<config.groups.length;gi++){
+
   const group=config.groups[gi];
 
   const box=document.createElement("section");
+
   box.className="group"+(group.money?" money":"");
 
   const heading=document.createElement("div");
+
   heading.className="group-title";
   heading.textContent=group.title;
+
   box.appendChild(heading);
 
   const buttons=document.createElement("div");
+
   buttons.className="buttons";
 
   for(let bi=0;bi<group.buttons.length;bi++){
+
    const item=group.buttons[bi];
 
    const button=document.createElement("button");
+
    button.className="service";
    button.type="button";
 
    const icon=document.createElement("div");
+
    icon.className="ico";
 
    const image=item[2] || item.image || "";
 
    if(image){
+
     const img=document.createElement("img");
-    img.alt=item[0]||"";
+
+    img.alt=item[0] || "";
+
     icon.appendChild(img);
+
     setImage(img,image);
+
    }else{
+
     const emoji=document.createElement("span");
+
     emoji.className="emoji";
-    emoji.textContent=item[1]||"";
+    emoji.textContent=item[1] || "";
+
     icon.appendChild(emoji);
+
    }
 
    const name=document.createElement("span");
+
    name.className="name";
-   name.textContent=item[0]||"";
+   name.textContent=item[0] || "";
 
    applyItemDesign(item,icon,name);
 
    button.append(icon,name);
 
-   /* CHECK BALANCE BUTTON LINK */
-   button.onclick=()=>{
-    const buttonName=(item[0]||"").toLowerCase().trim();
-
-    if(buttonName==="check balance"){
-     location.href="check-balance.html";
-    }
-   };
-
    buttons.appendChild(button);
+
   }
 
   box.appendChild(buttons);
 
-  // BANNERS
+  /* BANNERS */
+
   if(group.banners && group.banners.length){
+
    const strip=document.createElement("div");
+
    strip.className="banner-strip";
 
    group.banners.forEach((banner,index)=>{
+
     const tile=document.createElement("div");
 
-    if(index>1){
-     tile.className="banner extra-banner";
-    }else{
-     tile.className="banner";
-    }
+    tile.className=index>1
+     ? "banner extra-banner"
+     : "banner";
 
     tile.textContent=banner;
+
     strip.appendChild(tile);
+
    });
 
    const more=document.createElement("div");
+
    more.className="banner more";
    more.textContent="More  ›";
 
    more.onclick=()=>{
+
     const hidden=strip.querySelectorAll(".extra-banner");
+
     const isHidden=hidden.length &&
      hidden[0].style.display!=="flex";
 
@@ -621,92 +957,129 @@ async function render(){
     });
 
     more.textContent=isHidden?"Less  ‹":"More  ›";
+
    };
 
    strip.appendChild(more);
+
    box.appendChild(strip);
+
   }
 
   app.appendChild(box);
+
  }
 
- // SECTIONS
+ /* SECTIONS */
+
  for(let i=0;i<config.sections.length;i++){
+
   const item=config.sections[i];
 
   const section=document.createElement("section");
+
   section.className="section";
 
   const title=document.createElement("h3");
+
   title.textContent=item[0];
+
   section.appendChild(title);
 
   if(item[0]==="My QR Code"){
+
    section.id="myQR";
 
    const qr=document.createElement("div");
+
    qr.className="qr-box";
 
    const caption1=document.createElement("div");
+
    caption1.className="qr-caption";
    caption1.textContent="My QR Code";
 
    const qrImage=document.createElement("div");
+
    qrImage.className="qr-image";
    qrImage.id="qrImage";
 
    const caption2=document.createElement("div");
+
    caption2.className="qr-caption";
    caption2.textContent="Scan to view this demo QR section";
 
    const qrImageId=item[2] || item.image || "";
 
    if(qrImageId){
+
     const img=document.createElement("img");
+
     img.alt="QR image";
+
     qrImage.appendChild(img);
+
     setImage(img,qrImageId);
+
    }else{
+
     const span=document.createElement("span");
+
     span.textContent="▦";
+
     qrImage.appendChild(span);
+
    }
 
    qr.append(caption1,qrImage,caption2);
+
    section.appendChild(qr);
 
   }else{
+
    const visual=document.createElement("div");
+
    visual.className="section-image";
 
    const image=item[2] || item.image || "";
 
    if(image){
+
     const img=document.createElement("img");
+
     img.alt=item[0];
+
     visual.appendChild(img);
+
     setImage(img,image);
+
    }else{
-    visual.style.fontSize="30px";
-    visual.textContent=item[1]||"";
+
+    visual.style.fontSize="35px";
+    visual.textContent=item[1] || "";
+
    }
 
    section.appendChild(visual);
+
   }
 
   app.appendChild(section);
+
  }
 
  updateQR();
+
 }
 
 /* QR SCROLL ANIMATION */
 
 function updateQR(){
+
  const qr=document.getElementById("qrImage");
  const section=document.getElementById("myQR");
 
- if(!qr||!section)return;
+ if(!qr || !section)return;
 
  const rect=section.getBoundingClientRect();
  const screen=window.innerHeight;
@@ -720,31 +1093,41 @@ function updateQR(){
 
  qr.style.width=size+"px";
  qr.style.height=size+"px";
+
 }
 
 window.addEventListener("scroll",updateQR);
 window.addEventListener("resize",updateQR);
 
-/* AUTOMATIC CONFIG SYNC */
+/* ADMIN CONFIG SYNC */
 
 window.addEventListener("storage",event=>{
+
  if(event.key===KEY){
+
   config=loadConfig();
   render();
+
  }
+
 });
 
 document.addEventListener("visibilitychange",()=>{
+
  if(!document.hidden){
+
   config=loadConfig();
   render();
+
  }
+
 });
 
-/* INITIAL LOAD */
+/* START */
 
 render();
 
 </script>
+
 </body>
 </html>
