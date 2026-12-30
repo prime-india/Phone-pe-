@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Scan any QR</title>
+
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Arial,Helvetica,sans-serif;background:#38332f;color:white}
@@ -33,6 +35,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Arial,Helv
 .brand .separator{margin:0 8px;font-size:17px}
 .brand small{display:block;font-size:6px;letter-spacing:1px;margin-top:-2px}
 #gallery{display:none}
+
 @media(max-height:650px){
 .header{top:3%}
 .scan-box{top:17%;width:min(68vw,350px);border-radius:23px}
@@ -45,7 +48,9 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Arial,Helv
 }
 </style>
 </head>
+
 <body>
+
 <div class="background"></div>
 <video id="camera" autoplay muted playsinline></video>
 <div class="shade"></div>
@@ -60,11 +65,14 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Arial,Helv
 </header>
 
 <div class="scan-box">
-<div class="corner tl"></div><div class="corner tr"></div>
-<div class="corner bl"></div><div class="corner br"></div>
+<div class="corner tl"></div>
+<div class="corner tr"></div>
+<div class="corner bl"></div>
+<div class="corner br"></div>
 </div>
 
 <div class="actions">
+
 <button class="action" onclick="openGallery()">
 <span class="action-circle">
 <svg viewBox="0 0 48 48">
@@ -86,14 +94,21 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Arial,Helv
 </span>
 <span class="action-name" id="torchName">Torch</span>
 </button>
+
 </div>
 
 <input type="file" id="gallery" accept="image/*">
-<div class="brand">BHIM<span class="separator">│</span>UPI<small>BHARAT INTERFACE FOR MONEY</small></div>
+<div class="brand">BHIM<span class="separator">│</span>UPI
+<small>BHARAT INTERFACE FOR MONEY</small>
+</div>
+
 <canvas id="scanCanvas" hidden></canvas>
 
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+
 <script>
+"use strict";
+
 const video=document.getElementById("camera");
 const gallery=document.getElementById("gallery");
 const torchButton=document.getElementById("torchButton");
@@ -101,197 +116,359 @@ const torchName=document.getElementById("torchName");
 const canvas=document.getElementById("scanCanvas");
 const ctx=canvas.getContext("2d",{willReadFrequently:true});
 
-let stream=null,track=null,torchOn=false,running=false;
-let scanBusy=false,scanTimer=null,opening=false,barcodeDetector=null;
+let stream=null;
+let track=null;
+let torchOn=false;
+let running=false;
+let scanBusy=false;
+let scanTimer=null;
+let opening=false;
+let barcodeDetector=null;
 
 if("BarcodeDetector" in window){
- try{barcodeDetector=new BarcodeDetector({formats:["qr_code"]})}catch(e){}
+ try{
+  barcodeDetector=new BarcodeDetector({formats:["qr_code"]});
+ }catch(e){}
 }
 
-function goBack(){stopCamera();history.back()}
+function goBack(){
+ stopCamera();
+ history.back();
+}
+
 function showHelp(){
-alert("QR को स्कैन बॉक्स के सामने रखें। QR में नाम दिया गया होगा तभी उसका नाम दिखेगा। यह डेमो बैंक से नाम सत्यापित नहीं करता।");
+ alert("QR को स्कैन बॉक्स के सामने रखें। QR में नाम दिया गया होगा तभी उसका नाम दिखेगा। यह डेमो बैंक से नाम सत्यापित नहीं करता।");
 }
 
 /* CAMERA */
+
 async function startCamera(){
-try{
-if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-alert("कैमरा चलाने के लिए HTTPS वेबसाइट खोलें।");return;
-}
-stream=await navigator.mediaDevices.getUserMedia({
-audio:false,
-video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:1280}}
-});
-video.srcObject=stream;
-await video.play();
-video.style.display="block";
-track=stream.getVideoTracks()[0];
-running=true;
-opening=false;
-scanCamera();
-}catch(error){
-console.log(error);
-alert("कैमरा चालू नहीं हुआ। Camera Permission Allow करें और HTTPS वेबसाइट खोलें।");
-}
+ try{
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+   alert("कैमरा चलाने के लिए HTTPS वेबसाइट खोलें।");
+   return;
+  }
+
+  stream=await navigator.mediaDevices.getUserMedia({
+   audio:false,
+   video:{
+    facingMode:{ideal:"environment"},
+    width:{ideal:1280},
+    height:{ideal:1280}
+   }
+  });
+
+  video.srcObject=stream;
+  await video.play();
+  video.style.display="block";
+
+  track=stream.getVideoTracks()[0];
+  running=true;
+  opening=false;
+
+  scanCamera();
+
+ }catch(error){
+  console.log(error);
+  alert("कैमरा चालू नहीं हुआ। Camera Permission Allow करें और HTTPS वेबसाइट खोलें।");
+ }
 }
 
 /* QR DETECTION */
+
 async function detectQR(source){
-let result=null;
-if(barcodeDetector){
-try{
-const found=await barcodeDetector.detect(source);
-if(found.length)result=found[0].rawValue;
-}catch(e){}
-}
-if(!result&&typeof jsQR==="function"){
-try{
-const image=ctx.getImageData(0,0,canvas.width,canvas.height);
-const code=jsQR(image.data,image.width,image.height,{inversionAttempts:"attemptBoth"});
-if(code)result=code.data;
-}catch(e){}
-}
-return result;
+ let result=null;
+
+ if(barcodeDetector){
+  try{
+   const found=await barcodeDetector.detect(source);
+   if(found.length)result=found[0].rawValue;
+  }catch(e){}
+ }
+
+ if(!result&&typeof jsQR==="function"){
+  try{
+   const image=ctx.getImageData(0,0,canvas.width,canvas.height);
+   const code=jsQR(
+    image.data,
+    image.width,
+    image.height,
+    {inversionAttempts:"attemptBoth"}
+   );
+   if(code)result=code.data;
+  }catch(e){}
+ }
+
+ return result;
 }
 
 /* CAMERA SCAN */
+
 async function scanCamera(){
-if(!running||scanBusy||opening)return;
-scanBusy=true;
-try{
-if(video.readyState>=2&&video.videoWidth>0){
-let width=video.videoWidth,height=video.videoHeight;
-const scale=Math.min(1,720/Math.max(width,height));
-width=Math.round(width*scale);
-height=Math.round(height*scale);
-canvas.width=width;canvas.height=height;
-ctx.drawImage(video,0,0,width,height);
-const result=await detectQR(canvas);
-if(result){
-scanBusy=false;
-openPayment(result);
-return;
-}
-}
-}catch(error){console.log(error)}
-scanBusy=false;
-if(running)scanTimer=setTimeout(scanCamera,100);
+ if(!running||scanBusy||opening)return;
+
+ scanBusy=true;
+
+ try{
+  if(video.readyState>=2&&video.videoWidth>0){
+
+   let width=video.videoWidth;
+   let height=video.videoHeight;
+
+   const scale=Math.min(1,720/Math.max(width,height));
+
+   width=Math.round(width*scale);
+   height=Math.round(height*scale);
+
+   canvas.width=width;
+   canvas.height=height;
+
+   ctx.drawImage(video,0,0,width,height);
+
+   const result=await detectQR(canvas);
+
+   if(result){
+    scanBusy=false;
+    openPayment(result);
+    return;
+   }
+  }
+ }catch(error){
+  console.log(error);
+ }
+
+ scanBusy=false;
+
+ if(running){
+  scanTimer=setTimeout(scanCamera,100);
+ }
 }
 
 /* NORMALIZE QR TEXT */
-function normalizeQRText(value){
-let text=String(value??"").trim();
-text=text.replace(/[\u0000-\u001F\u007F]/g,"").trim();
 
-/* कुछ QR में पूरी UPI लिंक encoded होती है */
-if(/^upi%3a%2f%2f/i.test(text)){
-try{text=decodeURIComponent(text)}catch(e){}
-}
-return text;
+function normalizeQRText(value){
+ let text=String(value??"").trim();
+
+ text=text.replace(/[\u0000-\u001F\u007F]/g,"").trim();
+
+ if(/^upi%3a%2f%2f/i.test(text)){
+  try{
+   text=decodeURIComponent(text);
+  }catch(e){}
+ }
+
+ return text;
 }
 
 /* READ UPI QR */
+
 function readUPI(value){
-try{
-const text=normalizeQRText(value);
-let params;
+ try{
+  const text=normalizeQRText(value);
+  let params;
 
-/* Standard UPI URI */
-if(/^upi:\/\/pay(?:\?|$)/i.test(text)){
-const query=text.substring(text.indexOf("?")+1);
-params=new URLSearchParams(query);
-}else{
-/* कुछ QR में केवल query string होती है */
-const match=text.match(/(?:^|[?&])pa=([^&]+)/i);
-if(!match)return {valid:false,reason:"यह UPI Payment QR Code नहीं है।"};
-params=new URLSearchParams(text.includes("?")?text.substring(text.indexOf("?")+1):text);
+  if(/^upi:\/\/pay(?:\?|$)/i.test(text)){
+   const query=text.substring(text.indexOf("?")+1);
+   params=new URLSearchParams(query);
+  }else{
+   const match=text.match(/(?:^|[?&])pa=([^&]+)/i);
+
+   if(!match){
+    return {
+     valid:false,
+     reason:"यह UPI Payment QR Code नहीं है।"
+    };
+   }
+
+   params=new URLSearchParams(
+    text.includes("?")
+     ?text.substring(text.indexOf("?")+1)
+     :text
+   );
+  }
+
+  let upi=params.get("pa")||"";
+  let name=params.get("pn")||"";
+
+  upi=upi.trim();
+  name=name.trim().replace(/\s+/g," ");
+
+  if(!upi||!upi.includes("@")){
+   return {
+    valid:false,
+    reason:"इस QR में मान्य UPI ID नहीं मिली।"
+   };
+  }
+
+  return {
+   valid:true,
+   name:name,
+   upi:upi,
+   nameAvailable:!!name
+  };
+
+ }catch(error){
+  console.log(error);
+
+  return {
+   valid:false,
+   reason:"QR Code का डेटा पढ़ा नहीं जा सका।"
+  };
+ }
 }
 
-let upi=params.get("pa")||"";
-let name=params.get("pn")||"";
+/* ONE SHORT VIBRATION */
 
-/* Parameter values are decoded by URLSearchParams */
-upi=upi.trim();
-name=name.trim().replace(/\s+/g," ");
-
-if(!upi||!upi.includes("@")){
-return {valid:false,reason:"इस QR में मान्य UPI ID नहीं मिली।"};
-}
-
-/* Do not guess a name when QR has no pn field */
-return {valid:true,name:name,upi:upi,nameAvailable:!!name};
-
-}catch(error){
-console.log(error);
-return {valid:false,reason:"QR Code का डेटा पढ़ा नहीं जा सका।"};
-}
+function vibrateOnce(){
+ try{
+  if(typeof navigator.vibrate==="function"){
+   navigator.vibrate(100);
+  }
+ }catch(error){
+  console.log("Vibration unavailable:",error);
+ }
 }
 
 /* OPEN DEMO PAYMENT PAGE */
+
 function openPayment(value){
-if(opening)return;
-const result=readUPI(value);
-if(!result.valid){alert(result.reason);return;}
+ if(opening)return;
 
-opening=true;
-stopCamera();
+ const result=readUPI(value);
 
-const nextPage="send-money.html?name="+encodeURIComponent(result.name)+
-"&upi="+encodeURIComponent(result.upi);
+ if(!result.valid){
+  alert(result.reason);
+  return;
+ }
 
-location.href=nextPage;
+ opening=true;
+
+ // Successful QR scan: one short vibration
+ vibrateOnce();
+
+ stopCamera();
+
+ const nextPage="send-money.html?name="+
+ encodeURIComponent(result.name)+
+ "&upi="+encodeURIComponent(result.upi);
+
+ setTimeout(()=>{
+  location.href=nextPage;
+ },120);
 }
 
 /* TORCH */
+
 async function toggleTorch(){
-if(!track){alert("कैमरा अभी चालू नहीं है।");return}
-try{
-const capabilities=track.getCapabilities();
-if(!capabilities.torch){alert("इस कैमरे में Torch सुविधा उपलब्ध नहीं है।");return}
-const nextState=!torchOn;
-await track.applyConstraints({advanced:[{torch:nextState}]});
-torchOn=nextState;
-torchButton.classList.toggle("active",torchOn);
-torchName.textContent=torchOn?"Torch ON":"Torch";
-}catch(error){alert("Torch चालू नहीं हो सका।")}
+ if(!track){
+  alert("कैमरा अभी चालू नहीं है।");
+  return;
+ }
+
+ try{
+  const capabilities=track.getCapabilities();
+
+  if(!capabilities.torch){
+   alert("इस कैमरे में Torch सुविधा उपलब्ध नहीं है।");
+   return;
+  }
+
+  const nextState=!torchOn;
+
+  await track.applyConstraints({
+   advanced:[{torch:nextState}]
+  });
+
+  torchOn=nextState;
+  torchButton.classList.toggle("active",torchOn);
+  torchName.textContent=torchOn?"Torch ON":"Torch";
+
+ }catch(error){
+  alert("Torch चालू नहीं हो सका।");
+ }
 }
 
 /* GALLERY */
-function openGallery(){gallery.click()}
+
+function openGallery(){
+ gallery.click();
+}
+
 gallery.addEventListener("change",async function(){
-const file=this.files[0];
-if(!file)return;
-try{
-const bitmap=await createImageBitmap(file);
-let width=bitmap.width,height=bitmap.height;
-const scale=Math.min(1,1400/Math.max(width,height));
-width=Math.round(width*scale);
-height=Math.round(height*scale);
-canvas.width=width;canvas.height=height;
-ctx.drawImage(bitmap,0,0,width,height);
-const result=await detectQR(canvas);
-bitmap.close();
-if(result)openPayment(result);
-else alert("इस फोटो में QR Code नहीं मिला।");
-}catch(error){alert("यह फोटो पढ़ी नहीं जा सकी।")}
-this.value="";
+
+ const file=this.files[0];
+
+ if(!file)return;
+
+ try{
+  const bitmap=await createImageBitmap(file);
+
+  let width=bitmap.width;
+  let height=bitmap.height;
+
+  const scale=Math.min(1,1400/Math.max(width,height));
+
+  width=Math.round(width*scale);
+  height=Math.round(height*scale);
+
+  canvas.width=width;
+  canvas.height=height;
+
+  ctx.drawImage(bitmap,0,0,width,height);
+
+  const result=await detectQR(canvas);
+
+  bitmap.close();
+
+  if(result){
+   openPayment(result);
+  }else{
+   alert("इस फोटो में QR Code नहीं मिला।");
+  }
+
+ }catch(error){
+  alert("यह फोटो पढ़ी नहीं जा सकी।");
+ }
+
+ this.value="";
 });
 
 /* STOP CAMERA */
+
 function stopCamera(){
-running=false;
-if(scanTimer){clearTimeout(scanTimer);scanTimer=null}
-if(track&&torchOn)track.applyConstraints({advanced:[{torch:false}]}).catch(()=>{});
-if(stream)stream.getTracks().forEach(t=>t.stop());
-stream=null;track=null;torchOn=false;
-torchButton.classList.remove("active");
-torchName.textContent="Torch";
-video.srcObject=null;
-video.style.display="none";
+
+ running=false;
+
+ if(scanTimer){
+  clearTimeout(scanTimer);
+  scanTimer=null;
+ }
+
+ if(track&&torchOn){
+  track.applyConstraints({
+   advanced:[{torch:false}]
+  }).catch(()=>{});
+ }
+
+ if(stream){
+  stream.getTracks().forEach(t=>t.stop());
+ }
+
+ stream=null;
+ track=null;
+ torchOn=false;
+
+ torchButton.classList.remove("active");
+ torchName.textContent="Torch";
+
+ video.srcObject=null;
+ video.style.display="none";
 }
+
 window.addEventListener("pagehide",stopCamera);
+
 startCamera();
+
 </script>
 </body>
 </html>
